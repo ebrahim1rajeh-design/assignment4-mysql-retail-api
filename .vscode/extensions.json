@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "humao.rest-client",
+    "cweijan.vscode-mysql-client2",
+    "dbaeumer.vscode-eslint"
+  ]
+}

@@ -1,0 +1,117 @@
+@baseUrl = http://localhost:3000
+@adminSecret = store_admin_secret_2025
+
+### Health Check
+GET {{baseUrl}}/
+
+### Task 6: Seed Initial Data
+POST {{baseUrl}}/api/schema/seed
+
+### Task 5.1: Add Category column
+POST {{baseUrl}}/api/schema/products/add-category
+
+### Task 5.2: Remove Category column
+DELETE {{baseUrl}}/api/schema/products/remove-category
+
+### Task 5.3: Change ContactNumber to VARCHAR(15)
+PATCH {{baseUrl}}/api/schema/suppliers/modify-contact
+
+### Task 5.4: Add NOT NULL to ProductName
+PATCH {{baseUrl}}/api/schema/products/product-name-not-null
+
+### Task 2: Products CRUD
+GET {{baseUrl}}/api/products
+
+###
+GET {{baseUrl}}/api/products/1
+
+###
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "ProductName": "Cheese",
+  "Price": 35.50,
+  "StockQuantity": 20,
+  "SupplierID": 1
+}
+
+###
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "Price": 18.00
+}
+
+###
+DELETE {{baseUrl}}/api/products/4
+
+### Task 7: Update Bread price to 25.00
+PATCH {{baseUrl}}/api/products/update-bread-price
+
+### Task 8: Delete Eggs
+DELETE {{baseUrl}}/api/products/delete-eggs
+
+### Task 3: Suppliers CRUD
+GET {{baseUrl}}/api/suppliers
+
+###
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+
+{
+  "SupplierName": "FarmDirect",
+  "ContactNumber": "01112223334"
+}
+
+###
+PUT {{baseUrl}}/api/suppliers/1
+Content-Type: application/json
+
+{
+  "ContactNumber": "01009998887"
+}
+
+### Task 4: Sales
+GET {{baseUrl}}/api/sales
+
+###
+GET {{baseUrl}}/api/sales/product/1
+
+###
+POST {{baseUrl}}/api/sales
+Content-Type: application/json
+
+{
+  "ProductID": 1,
+  "QuantitySold": 3,
+  "SaleDate": "2025-05-21"
+}
+
+### Task 9: Total quantity sold per product
+GET {{baseUrl}}/api/reports/total-sales-per-product
+
+### Task 10: Highest stock product
+GET {{baseUrl}}/api/reports/highest-stock-product
+
+### Task 11: Suppliers starting with 'F'
+GET {{baseUrl}}/api/reports/suppliers-starting-with-f
+
+### Task 12: Unsold products
+GET {{baseUrl}}/api/reports/unsold-products
+
+### Task 13: Sales with product details (JOIN)
+GET {{baseUrl}}/api/reports/sales-details
+
+### Task 14: Create store_manager user & grant SELECT, INSERT, UPDATE
+POST {{baseUrl}}/api/admin/create-store-manager
+x-admin-secret: {{adminSecret}}
+
+### Task 15: Revoke UPDATE from store_manager
+POST {{baseUrl}}/api/admin/revoke-update
+x-admin-secret: {{adminSecret}}
+
+### Task 16: Grant DELETE on Sales only
+POST {{baseUrl}}/api/admin/grant-delete-sales
+x-admin-secret: {{adminSecret}}

@@ -1,0 +1,29 @@
+{
+  "name": "mysql-retail-store-api",
+  "version": "1.0.0",
+  "description": "Assignment 4: ERD, Schema Mapping, Retail Store RESTful API (Node.js, Express.js, MySQL), and SQL Bonus",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mysql",
+    "mysql2",
+    "rest-api",
+    "assignment4"
+  ],
+  "author": "Ebrahim Rajeh",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
